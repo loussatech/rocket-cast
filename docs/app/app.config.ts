@@ -7,6 +7,6 @@ export default defineAppConfig({
   },
   site: {
     title: 'Rocket Cast',
-    repository: 'https://github.com/fayouz/rocket-cast',
+    repository: 'https://github.com/loussatech/rocket-cast',
   },
 })

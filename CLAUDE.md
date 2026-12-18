@@ -1,6 +1,6 @@
 # Rocket Cast
 
-Brique du Middleware Rocket. Socle commun : [rocket-core](https://github.com/fayouz/rocket-core) (bundle Symfony `rocket/core-bundle` + layer Nuxt `@rocket/core`), à lire avant de modifier les comptes, le SSO, les applications, le tableau de bord ou la mise en page : ce code n'est pas ici.
+Brique du Middleware Rocket. Socle commun : [rocket-core](https://github.com/loussatech/rocket-core) (bundle Symfony `rocket/core-bundle` + layer Nuxt `@rocket/core`), à lire avant de modifier les comptes, le SSO, les applications, le tableau de bord ou la mise en page : ce code n'est pas ici.
 
 ## Repères
 - `app_id` `cast`, jetons d'application `rct_…` (`rca_` est pris par Rocket Cloud), ports front 3600 · api 8600 · docs 3601 ; base locale `rocket-cast-db` sur 127.0.0.1:55438.
