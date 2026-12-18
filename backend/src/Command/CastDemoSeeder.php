@@ -74,7 +74,7 @@ final class CastDemoSeeder implements DemoSeederInterface
                 ['type' => 'wifi', 'duration' => 10, 'enabled' => false, 'settings' => ['ssid' => 'Invites', 'password' => 'bienvenue', 'security' => 'WPA', 'showQr' => true]],
                 ['type' => 'checkout', 'duration' => 10, 'enabled' => false, 'settings' => ['time' => '11:00', 'text' => 'Merci de laisser les clés sur la table.']],
                 ['type' => 'richtext', 'duration' => 12, 'schedule' => $allWeek, 'settings' => ['title' => 'Bon à savoir', 'text' => "**Tri sélectif** : poubelle jaune sous l’évier.\n\n- Serviettes de plage dans l’entrée\n- Parapluies derrière la porte"]],
-                ['type' => 'qrcode', 'duration' => 10, 'settings' => ['value' => 'https://github.com/fayouz/rocket-cast', 'title' => 'Laissez-nous un avis', 'caption' => 'Scannez avec votre téléphone']],
+                ['type' => 'qrcode', 'duration' => 10, 'settings' => ['value' => 'https://github.com/loussatech/rocket-cast', 'title' => 'Laissez-nous un avis', 'caption' => 'Scannez avec votre téléphone']],
                 ['type' => 'image', 'duration' => 10, 'settings' => ['url' => 'https://images.unsplash.com/photo-1566438480900-0609be27a4be?w=1600', 'fit' => 'cover', 'caption' => 'Le Vieux-Port au coucher du soleil']],
             ]));
         $this->em->persist($playlist);

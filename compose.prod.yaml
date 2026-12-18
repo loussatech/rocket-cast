@@ -17,7 +17,7 @@ x-api-env: &api-env
   CAST_LEGACY_SECRETS_KEY: ${CAST_LEGACY_SECRETS_KEY:-}
   SETUP_TOKEN: ${SETUP_TOKEN:-}
   CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:?CORS_ALLOW_ORIGIN is required, e.g. ^https://cast\.example\.org$$}
-  UPDATE_REPOSITORY: fayouz/rocket-cast
+  UPDATE_REPOSITORY: loussatech/rocket-cast
 
 services:
   database:
@@ -35,7 +35,7 @@ services:
       - database_data:/var/lib/postgresql/data
 
   api:
-    image: ghcr.io/fayouz/rocket-cast-api:${IMAGE_TAG:-latest}
+    image: ghcr.io/loussatech/rocket-cast-api:${IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
       <<: *api-env
@@ -54,7 +54,7 @@ services:
     #   - traefik.http.services.rocket-cast-api.loadbalancer.server.port=80
 
   worker:
-    image: ghcr.io/fayouz/rocket-cast-api:${IMAGE_TAG:-latest}
+    image: ghcr.io/loussatech/rocket-cast-api:${IMAGE_TAG:-latest}
     restart: unless-stopped
     environment: *api-env
     command: ["php", "bin/console", "messenger:consume", "async", "scheduler_default", "--time-limit=3600", "-vv"]
@@ -68,7 +68,7 @@ services:
       - api
 
   front:
-    image: ghcr.io/fayouz/rocket-cast-front:${IMAGE_TAG:-latest}
+    image: ghcr.io/loussatech/rocket-cast-front:${IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
       NUXT_PUBLIC_API_BASE: ${PUBLIC_API_BASE:?PUBLIC_API_BASE is required, e.g. https://api.cast.example.org}

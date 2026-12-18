@@ -2,7 +2,7 @@
 
 Affichage dynamique (digital signage) du Middleware Rocket : des **playlists** de panneaux diffusées sur les TV, écrans et tablettes de vos lieux, par un simple navigateur ouvert sur un lien secret. Panneaux d'accueil, horloge, météo, Wi-Fi, départ, image, texte, QR code, et **panneaux alimentés par des sources** : Rocket PMS (livret d'accueil, prénom du voyageur, prochaine arrivée), Rocket Place (valeurs domotiques), n'importe quelle API JSON.
 
-Construit sur [rocket-core](https://github.com/fayouz/rocket-core) (bundle Symfony `rocket/core-bundle` et layer Nuxt `@rocket/core`) : comptes, LDAP, SSO, applications, tableau de bord et mises à jour viennent du socle.
+Construit sur [rocket-core](https://github.com/loussatech/rocket-core) (bundle Symfony `rocket/core-bundle` et layer Nuxt `@rocket/core`) : comptes, LDAP, SSO, applications, tableau de bord et mises à jour viennent du socle.
 
 | Dossier | Contenu |
 |---|---|
@@ -75,7 +75,7 @@ Migration d'une instance existante (identifiants « v1: » chiffrés par l'ancie
 
 `.github/workflows/ci.yml` appelle les workflows réutilisables de rocket-core :
 - à chaque push et pull request : lint du container, validation du schéma Doctrine, PHPUnit, puis ESLint, typecheck et build du front et de la documentation ; la démo complète est lancée et ses scénarios vérifiés (`.github/demo-scenarios.sh`) ;
-- sur `main`, `develop` et les tags `v*` : images `ghcr.io/fayouz/rocket-cast-api` et `ghcr.io/fayouz/rocket-cast-front`.
+- sur `main`, `develop` et les tags `v*` : images `ghcr.io/loussatech/rocket-cast-api` et `ghcr.io/loussatech/rocket-cast-front`.
 
 Le worker utilise l'image API avec `php bin/console messenger:consume async scheduler_default`.
 
@@ -85,8 +85,8 @@ Publiées par la CI (workflow réutilisable `docker-images.yml` de rocket-core) 
 
 | Image | Contenu |
 | --- | --- |
-| `ghcr.io/fayouz/rocket-cast-api` | API Symfony + worker (FrankenPHP Alpine, `composer --no-dev`, opcache, cible `prod` de `backend/Dockerfile`) |
-| `ghcr.io/fayouz/rocket-cast-front` | Front Nuxt (`.output` seul, `node:22-alpine`, utilisateur `node`, cible `prod` de `frontend/Dockerfile`) |
+| `ghcr.io/loussatech/rocket-cast-api` | API Symfony + worker (FrankenPHP Alpine, `composer --no-dev`, opcache, cible `prod` de `backend/Dockerfile`) |
+| `ghcr.io/loussatech/rocket-cast-front` | Front Nuxt (`.output` seul, `node:22-alpine`, utilisateur `node`, cible `prod` de `frontend/Dockerfile`) |
 
 - Tags : `vX.Y.Z`, `X.Y.Z`, `X.Y`, `latest` (dernier tag) et `sha-<commit>` ; multi-arch `linux/amd64` + `linux/arm64` ; labels OCI (source, version, révision), SBOM et provenance.
 - Sur les PR et branches : build `linux/amd64` de validation + tests de fumée, jamais poussé.
